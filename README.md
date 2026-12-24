@@ -1,3 +1,5 @@
+> **This is a copy of [csv2md](https://github.com/lzakharov/csv2md) by Lev Zakharov.** Go there for updates, questions and issues.
+
 # csv2md
 
 Command line tool for converting CSV files into Markdown tables.
