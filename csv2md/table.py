@@ -52,7 +52,7 @@ class Table:
         else:
             # Compact mode: no column padding, minimal separators.
             # Keeps source files lean when cells have very different lengths.
-            rows = [format_row(row) for row in cells]
+            rows = [format_row(fill_row(row)) for row in cells]
             separators = ["---" for _ in widths]
 
         if right_aligned_columns is not None:
