@@ -1,5 +1,17 @@
 # Unreleased
 
+# 1.10.0 (December 24, 2026)
+
+Changes made in this copy, https://github.com/peaceezen0519/csv2md:
+
+* Print a blank line between tables from several files (#1)
+* Fill short rows in `--compact` output, so a short header no longer breaks the table (#2)
+* Skip blank lines before the header (#3)
+* Ignore aligned columns that do not exist instead of failing (#4)
+* Show a short message instead of a traceback for errors in piped input (#5)
+* Run the tests on pull requests as well as pushes
+* Update the README with install steps, usage and an example
+
 # 1.9.0 (December 20, 2026)
 
 * Add `--newline-replacement` option to customize newline replacement in cells
