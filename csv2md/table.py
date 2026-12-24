@@ -1,6 +1,6 @@
 import csv
 
-from .utils import column_letter
+from .utils import column_letter, existing_columns
 
 
 class Table:
@@ -27,12 +27,12 @@ class Table:
 
         cells = [[format_cell(cell) for cell in row] for row in self.cells]
         widths = self.__widths(cells)
-        if right_aligned_columns is not None:
-            for column in right_aligned_columns:
-                widths[column] = max(widths[column], 2)  # -:
-        if center_aligned_columns is not None:
-            for column in center_aligned_columns:
-                widths[column] = max(widths[column], 3)  # :-:
+        right_aligned_columns = existing_columns(right_aligned_columns, len(widths))
+        center_aligned_columns = existing_columns(center_aligned_columns, len(widths))
+        for column in right_aligned_columns:
+            widths[column] = max(widths[column], 2)  # -:
+        for column in center_aligned_columns:
+            widths[column] = max(widths[column], 3)  # :-:
 
         def ljust_row(row):
             row = list(row)
@@ -52,14 +52,12 @@ class Table:
             rows = [format_row(row) for row in cells]
             separators = ["---" for _ in widths]
 
-        if right_aligned_columns is not None:
-            for column in right_aligned_columns:
-                separators[column] = ("-" * (widths[column] - 1)) + ":" if pad else "-:"
-        if center_aligned_columns is not None:
-            for column in center_aligned_columns:
-                separators[column] = (
-                    ":" + ("-" * (widths[column] - 2)) + ":" if pad else ":-:"
-                )
+        for column in right_aligned_columns:
+            separators[column] = ("-" * (widths[column] - 1)) + ":" if pad else "-:"
+        for column in center_aligned_columns:
+            separators[column] = (
+                ":" + ("-" * (widths[column] - 2)) + ":" if pad else ":-:"
+            )
 
         if no_header_row:
             headers = self.make_default_headers(len(widths))
