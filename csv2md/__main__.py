@@ -87,7 +87,10 @@ def main():
         parser.error(str(e))
 
     if not args.files:  # read from stdin
-        process_file(args, columns, sys.stdin)
+        try:
+            process_file(args, columns, sys.stdin)
+        except Exception as e:  # noqa: BLE001
+            sys.exit(str(e))
         return
 
     for file in args.files:
