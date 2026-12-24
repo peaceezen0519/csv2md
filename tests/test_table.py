@@ -271,6 +271,20 @@ class TestTable(TestCase):
         actual = table.markdown(center_aligned_columns=[0], right_aligned_columns=[2])
         self.assertEqual(expected, actual)
 
+    def test_markdown_ignores_missing_aligned_columns(self):
+        expected = md_with_narrow_columns_and_alignment
+        table = Table(cells_with_narrow_columns)
+        actual = table.markdown(
+            center_aligned_columns=[0, 4, 100], right_aligned_columns=[2, -5]
+        )
+        self.assertEqual(expected, actual)
+
+    def test_markdown_compact_ignores_missing_aligned_columns(self):
+        expected = "| 1 | 2 | 3 | 4 |\n| :-: | --- | -: | --- |\n| 5 | 6 | 7 | 8 |"
+        table = Table(cells_with_narrow_columns)
+        actual = table.markdown([0, 4], [2, 4], pad=False)
+        self.assertEqual(expected, actual)
+
     def test_markdown_with_backslash_and_pipe(self):
         expected = md_with_backslash_and_pipe
         table = Table([["id", "pattern", "next"], ["1", "a\\|b", "ok"]])
