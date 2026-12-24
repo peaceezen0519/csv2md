@@ -34,11 +34,14 @@ class Table:
             for column in center_aligned_columns:
                 widths[column] = max(widths[column], 3)  # :-:
 
-        def ljust_row(row):
+        def fill_row(row):
             row = list(row)
             if row:
                 row += [""] * (len(widths) - len(row))
-            return [cell.ljust(width) for cell, width in zip(row, widths)]
+            return row
+
+        def ljust_row(row):
+            return [cell.ljust(width) for cell, width in zip(fill_row(row), widths)]
 
         def format_row(row):
             return "| " + " | ".join(row) + " |"
@@ -49,7 +52,7 @@ class Table:
         else:
             # Compact mode: no column padding, minimal separators.
             # Keeps source files lean when cells have very different lengths.
-            rows = [format_row(row) for row in cells]
+            rows = [format_row(fill_row(row)) for row in cells]
             separators = ["---" for _ in widths]
 
         if right_aligned_columns is not None:

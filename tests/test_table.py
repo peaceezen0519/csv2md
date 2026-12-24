@@ -245,6 +245,20 @@ class TestTable(TestCase):
         actual = table.markdown([1, 2], [4], pad=False)
         self.assertEqual(expected, actual)
 
+    def test_markdown_compact_with_short_header(self):
+        expected = "| one |  |\n| --- | --- |\n| a | bb |\n| ccc | dddd |"
+        table = Table(cells_with_short_header)
+        actual = table.markdown(pad=False)
+        self.assertEqual(expected, actual)
+
+    def test_markdown_compact_with_short_row_in_middle(self):
+        expected = (
+            "| abc | def | ghi |\n| --- | --- | --- |\n| j | k |  |\n| l | m | n |"
+        )
+        table = Table(cells_with_short_row_in_middle)
+        actual = table.markdown(pad=False)
+        self.assertEqual(expected, actual)
+
     def test_markdown_with_default_columns(self):
         expected = normal_md_with_default_columns
         table = Table(normal_cells)
