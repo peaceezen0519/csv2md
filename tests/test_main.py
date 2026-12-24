@@ -76,3 +76,21 @@ class TestMainExceptions(TestCase):
             cm.exception.code,
             "Error: open 'secret.csv': permission denied",
         )
+
+    @mock.patch("sys.argv", ["csv2md", "-d", "ab"])
+    @mock.patch("sys.stdin", io.StringIO("a,b\n1,2\n"))
+    def test_invalid_delimiter_with_piped_input(self):
+        with self.assertRaises(SystemExit) as cm:
+            main()
+
+        self.assertIn('"delimiter" must be', cm.exception.code)
+
+    @mock.patch("sys.argv", ["csv2md"])
+    @mock.patch(
+        "sys.stdin", io.TextIOWrapper(io.BytesIO(b"caf\xe9,b\n"), encoding="utf-8")
+    )
+    def test_undecodable_piped_input(self):
+        with self.assertRaises(SystemExit) as cm:
+            main()
+
+        self.assertIn("can't decode byte 0xe9", cm.exception.code)
