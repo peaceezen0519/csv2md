@@ -369,6 +369,19 @@ class TestTable(TestCase):
         self.assertEqual(expected_cells, actual.cells)
         self.assertEqual(expected_widths, actual.widths)
 
+    def test_parse_csv_skips_leading_blank_lines(self):
+        actual = Table.parse_csv(io.StringIO("\n\r\n" + normal_csv))
+        self.assertEqual(normal_cells, actual.cells)
+
+    def test_parse_csv_skips_leading_blank_lines_with_columns(self):
+        actual = Table.parse_csv(io.StringIO("\n" + normal_csv), columns=[0, 2, 3])
+        self.assertEqual(filtered_columns_cells, actual.cells)
+
+    def test_parse_csv_with_only_blank_lines(self):
+        actual = Table.parse_csv(io.StringIO("\n\n"))
+        self.assertEqual([], actual.cells)
+        self.assertEqual("", actual.markdown())
+
     def test_make_default_headers(self):
         expected = (
             "a",
