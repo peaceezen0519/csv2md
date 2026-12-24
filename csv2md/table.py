@@ -1,4 +1,5 @@
 import csv
+from itertools import dropwhile
 
 from .utils import column_letter
 
@@ -83,11 +84,13 @@ class Table:
     @staticmethod
     def parse_csv(file, delimiter=",", quotechar='"', columns=None):
         reader = csv.reader(file, delimiter=delimiter, quotechar=quotechar)
+        # A blank line reads as an empty row, which cannot be used as the header.
+        rows = dropwhile(lambda row: not row, reader)
 
         if columns is None:
-            cells = list(reader)
+            cells = list(rows)
         else:
-            cells = [[row[i] for i in columns if 0 <= i < len(row)] for row in reader]
+            cells = [[row[i] for i in columns if 0 <= i < len(row)] for row in rows]
 
         return Table(cells)
 
