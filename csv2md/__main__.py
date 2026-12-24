@@ -90,10 +90,10 @@ def main():
         process_file(args, columns, sys.stdin)
         return
 
-    for file in args.files:
+    for index, file in enumerate(args.files):
         try:
             with open(file, "r") as f:
-                process_file(args, columns, f)
+                process_file(args, columns, f, separate=index > 0)
         except FileNotFoundError:
             sys.exit(f"Error: file '{file}' not found")
         except PermissionError:
@@ -128,8 +128,10 @@ def parse_columns(columns):
     return result
 
 
-def process_file(args, columns, file):
+def process_file(args, columns, file, separate=False):
     table = Table.parse_csv(file, args.delimiter, args.quotechar, columns)
+    if separate:
+        print()  # without a blank line, Markdown reads both tables as one
     print(
         table.markdown(
             args.center_aligned_columns,
